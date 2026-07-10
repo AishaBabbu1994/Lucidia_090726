@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Sora', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #070b14;
+  color: #cbd8e6;
+}
+
+.grain::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.fog-layer {
+  position: absolute;
+  inset: -10%;
+  background: radial-gradient(ellipse at 20% 30%, rgba(124,147,173,0.16), transparent 55%),
+              radial-gradient(ellipse at 80% 70%, rgba(232,162,61,0.08), transparent 50%);
+  filter: blur(40px);
+}
+
+.beam {
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  width: 3px;
+  height: 46vh;
+  transform-origin: top center;
+  background: linear-gradient(to bottom, rgba(246,202,128,0.55), rgba(246,202,128,0) 85%);
+  filter: blur(1px);
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #22304a;
+  border-radius: 999px;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.animate-blink {
+  animation: blink 1.4s ease-in-out infinite;
+}
